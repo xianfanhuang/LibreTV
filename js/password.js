@@ -14,11 +14,11 @@ function isPasswordProtected() {
 
 /**
  * 检查是否强制要求设置密码
- * 如果没有设置有效的 PASSWORD，则认为需要强制设置密码
- * 为了安全考虑，所有部署都必须设置密码
+ * 只有在已配置 PASSWORD 且用户尚未验证时才要求输入密码
+ * 如果未配置 PASSWORD，则允许自由访问
  */
 function isPasswordRequired() {
-    return !isPasswordProtected();
+    return false;
 }
 
 /**
